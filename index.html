@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jannat Fashion Hub</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
+header{text-align:center;background:#151515;padding:20px 10px;border-bottom:3px solid #ff7900}
+.logo{width:130px;height:130px;margin:auto;border:3px solid #ffad42;border-radius:50%;overflow:hidden;box-shadow:0 0 20px #ff790066}
+.logo img{width:100%;height:100%;object-fit:cover}
+header h1{color:#ff7900;margin:12px 0 5px;font-size:25px}
+header p{color:#ddd;margin:5px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;background:#1a1a1a;padding:12px}
+nav button{background:#292929;color:white;border:1px solid #ff7900;padding:11px 13px;border-radius:5px;font-weight:bold;cursor:pointer}
+nav button.active,nav button:hover{background:#ff7900;color:#111}
+section{display:none;padding:22px 14px;min-height:420px}
+section.active{display:block}
+h2{text-align:center;color:#ff7900}
+h3{color:#ffad42}
+.hero{text-align:center;max-width:760px;margin:20px auto}
+.hero img{width:100%;height:420px;object-fit:cover;border:3px solid #ff7900;border-radius:13px}
+.hero p{color:#ddd;line-height:1.8}
+.info{max-width:850px;margin:20px auto;padding:22px;background:#191919;border:1px solid #ff7900;border-radius:10px;line-height:1.9}
+.info p{color:#ddd}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:13px;max-width:900px;margin:20px auto}
+.feature{background:#202020;border:1px solid #75400f;border-radius:9px;padding:16px;text-align:center}
+.feature p{color:#ccc;line-height:1.6;font-size:14px}
+.upload-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:14px;max-width:1050px;margin:25px auto}
+.upload-box{background:#191919;border:1px solid #ff7900;border-radius:9px;padding:10px;text-align:center}
+.upload-box img{width:100%;height:170px;object-fit:cover;border-radius:5px;display:none;margin-bottom:8px}
+.upload-box input{width:100%;font-size:12px;color:white}
+.upload-box p{color:#ffad42;font-size:13px}
+.service-item{background:#252525;border-left:4px solid #ff7900;padding:13px;margin:12px 0;border-radius:5px}
+.contact-btn{display:inline-block;padding:12px 22px;background:#ff7900;color:#111;text-decoration:none;border-radius:6px;font-weight:bold;margin:8px}
+footer{background:#151515;text-align:center;padding:20px;border-top:2px solid #ff7900;color:#bbb}
+@media(max-width:550px){.hero img{height:300px}nav button{font-size:12px;padding:9px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">
+  <img src="https://media.easy-peasy.ai/e4b13b2b-a848-4be2-b3c7-2f8938ba8503/40ef4847-4e9f-494c-8653-1ae71c0b0bf5.png"
+  alt="Woman wearing Pakistani Shalwar Kameez">
+ </div>
+ <h1>JANNAT FASHION HUB</h1>
+ <p>Style • Fashion • Elegance</p>
+</header>
+
+<nav>
+ <button class="active" onclick="showTab('home',this)">Home</button>
+ <button onclick="showTab('store',this)">Store</button>
+ <button onclick="showTab('about',this)">About</button>
+ <button onclick="showTab('goal',this)">Our Goal</button>
+ <button onclick="showTab('service',this)">Our Service</button>
+ <button onclick="showTab('contact',this)">Contact</button>
+ <button onclick="showTab('design',this)">Our Design</button>
+</nav>
+
+<section id="home" class="active">
+ <div class="hero">
+  <h2>Welcome to Jannat Fashion Hub</h2>
+  <p>Discover the beauty of traditional Pakistani fashion with our stylish and elegant clothing collection.</p>
+  <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=900" alt="Traditional fashion">
+  <h2>Fashion That Defines You</h2>
+  <p>Explore beautiful styles, attractive designs and timeless fashion. We believe every outfit should make you feel special.</p>
+ </div>
+ <div class="feature-grid">
+  <div class="feature"><h3>Latest Fashion</h3><p>Discover fresh and attractive fashion ideas.</p></div>
+  <div class="feature"><h3>Elegant Styles</h3><p>Beautiful outfits for your special moments.</p></div>
+  <div class="feature"><h3>Our Collection</h3><p>Explore different clothing styles and designs.</p></div>
+ </div>
+ <h2>Home Collection</h2>
+ <p style="text-align:center">Add your 10 fashion pictures below.</p>
+ <div class="upload-grid" id="homeGrid"></div>
+</section>
+
+<section id="store">
+ <h2>Our Fashion Store</h2>
+ <div class="info">
+  <h3>Welcome to Our Store</h3>
+  <p>Explore our fashion collection and discover beautiful clothing styles. Browse different outfits and choose the designs you love.</p>
+  <p>Contact us for product information, availability and orders.</p>
+  <p><b>New Styles • Elegant Looks • Beautiful Fashion</b></p>
+ </div>
+ <div class="feature-grid">
+  <div class="feature"><h3>Traditional Wear</h3><p>Classic and graceful traditional clothing.</p></div>
+  <div class="feature"><h3>Modern Style</h3><p>Fresh looks with beautiful fashion details.</p></div>
+  <div class="feature"><h3>Special Collection</h3><p>Explore outfits for different occasions.</p></div>
+ </div>
+ <h2>Store Collection</h2>
+ <div class="upload-grid" id="storeGrid"></div>
+</section>
+
+<section id="about">
+ <h2>About Jannat Fashion Hub</h2>
+ <div class="info">
+  <h3>Who We Are</h3>
+  <p>Jannat Fashion Hub is a clothing and fashion brand for people who love beautiful outfits and stylish designs.</p>
+  <p>We believe fashion is a way to express personality, confidence and elegance. Our collection focuses on attractive clothing styles and traditional fashion inspiration.</p>
+  <h3>Our Fashion Philosophy</h3>
+  <p>We value style, quality presentation, customer satisfaction and beautiful designs. Our aim is to make fashion browsing simple and enjoyable.</p>
+ </div>
+ <h2>About Gallery</h2>
+ <div class="upload-grid" id="aboutGrid"></div>
+</section>
+
+<section id="goal">
+ <h2>Our Goal</h2>
+ <div class="info">
+  <h3>Our Vision</h3>
+  <p>Our vision is to create a beautiful fashion destination where customers can explore different styles and discover outfits they love.</p>
+  <h3>Our Mission</h3>
+  <p>We aim to present attractive clothing collections, celebrate traditional fashion and provide a pleasant shopping experience.</p>
+  <h3>Our Values</h3>
+  <p>Elegance, creativity, customer care and trust are the values we want Jannat Fashion Hub to represent.</p>
+ </div>
+ <h2>Our Goal Gallery</h2>
+ <div class="upload-grid" id="goalGrid"></div>
+</section>
+
+<section id="service">
+ <h2>Our Services</h2>
+ <div class="info">
+  <div class="service-item"><h3>Fashion Collection</h3><p>Explore different clothing styles and attractive outfits.</p></div>
+  <div class="service-item"><h3>Traditional Wear</h3><p>Discover traditional clothing and Shalwar Kameez inspiration.</p></div>
+  <div class="service-item"><h3>Design Gallery</h3><p>View our fashion pictures and discover new looks.</p></div>
+  <div class="service-item"><h3>Customer Assistance</h3><p>Contact us for questions, product information and order details.</p></div>
+ </div>
+ <h2>Service Gallery</h2>
+ <div class="upload-grid" id="serviceGrid"></div>
+</section>
+
+<section id="contact">
+ <h2>Contact Us</h2>
+ <div class="info">
+  <h3>We Would Love to Hear From You!</h3>
+  <p>Have a question about a dress or our collection? Get in touch with Jannat Fashion Hub.</p>
+  <p>For product information, availability and orders, contact us through WhatsApp.</p>
+  <p><b>WhatsApp: 0313 5520648</b></p>
+  <a class="contact-btn" href="https://wa.me/923135520648" target="_blank">Contact on WhatsApp</a>
+ </div>
+ <h2>Contact Gallery</h2>
+ <div class="upload-grid" id="contactGrid"></div>
+</section>
+
+<section id="design">
+ <h2>Our Fashion Designs</h2>
+ <div class="info">
+  <h3>Explore Our Style</h3>
+  <p>Fashion is all about creativity and expressing your personality. Explore our design gallery for traditional looks, elegant outfits and beautiful clothing inspiration.</p>
+  <p>We love styles that combine beauty, comfort and elegance.</p>
+ </div>
+ <h2>Design Gallery</h2>
+ <div class="upload-grid" id="designGrid"></div>
+</section>
+
+<footer>
+ <h3 style="color:#ff7900">JANNAT FASHION HUB</h3>
+ <p>Style • Fashion • Elegance</p>
+ <p>WhatsApp: 0313 5520648</p>
+ <p>© 2026 Jannat Fashion Hub. All Rights Reserved.</p>
+</footer>
+
+<script>
+function showTab(id,button){
+ document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ button.classList.add("active");
+ window.scrollTo(0,0);
+}
+
+function createUploads(gridId,count){
+ const grid=document.getElementById(gridId);
+ for(let i=1;i<=count;i++){
+  const box=document.createElement("div");
+  box.className="upload-box";
+  box.innerHTML=`
+   <p>Fashion Picture ${i}</p>
+   <img alt="Your clothing photo">
+   <input type="file" accept="image/*">
+  `;
+  const input=box.querySelector("input");
+  const img=box.querySelector("img");
+  input.addEventListener("change",function(){
+   if(this.files && this.files[0]){
+    img.src=URL.createObjectURL(this.files[0]);
+    img.style.display="block";
+   }
+  });
+  grid.appendChild(box);
+ }
+}
+createUploads("homeGrid",10);
+createUploads("storeGrid",10);
+createUploads("aboutGrid",5);
+createUploads("goalGrid",5);
+createUploads("serviceGrid",5);
+createUploads("contactGrid",5);
+createUploads("designGrid",5);
+</script>
+</body>
+</html>
